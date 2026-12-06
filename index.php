@@ -2,7 +2,7 @@
 include 'includes/header.php';
 ?>
 
-<div class="card" style="text-align: center; padding: 4rem 2rem;">
+<div class="card home-hero-card">
 <div class="home-hero">
     <div class="home-hero-copy">
         <span class="home-hero-eyebrow">FRESH · FAST · DELICIOUS</span>

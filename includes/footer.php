@@ -38,5 +38,33 @@
             <a href="<?= e(url('index.php')) ?>">Good Food <span aria-hidden="true">·</span> Better Mood</a>
         </div>
     </footer>
+    <script>
+        (function () {
+            var toggles = document.querySelectorAll('.nav-toggle');
+            toggles.forEach(function (btn) {
+                var container = btn.closest('.navbar, .login-header');
+                if (!container) return;
+                btn.addEventListener('click', function () {
+                    var open = container.classList.toggle('is-open');
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+                container.querySelectorAll('.nav-links a, .login-nav a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        container.classList.remove('is-open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.navbar.is-open, .login-header.is-open').forEach(function (el) {
+                        el.classList.remove('is-open');
+                        var b = el.querySelector('.nav-toggle');
+                        if (b) b.setAttribute('aria-expanded', 'false');
+                    });
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -3,12 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>403 Access Denied</title>
     <link rel="stylesheet" href="<?= e(url('public/style.css')) ?>">
 </head>
 <body>
-    <div class="container" style="text-align: center; margin-top: 8rem;">
-        <div class="card" style="max-width: 500px; margin: 0 auto;">
+    <div class="container error-403-container">
+        <div class="card error-403-card">
             <h1 style="color: var(--danger-red, #dc2626); font-size: 3rem; margin: 0;">403</h1>
             <h2>Access Denied</h2>
             <p style="color: var(--text-muted, #64748b);">You do not have the required permissions or role to view this protected page.</p>

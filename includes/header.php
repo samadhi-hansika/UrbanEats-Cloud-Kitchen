@@ -35,6 +35,7 @@ $is_kitchen_dashboard = ($user_role === 'Kitchen Staff')
     <title><?= isset($page_title) ? e($page_title) . ' - UrbanEats Cloud Kitchen' : 'UrbanEats Cloud Kitchen' ?></title>
     <link rel="icon" type="image/png" href="<?= url('public/images/urbaneats-logo.png') ?>">
     <link rel="stylesheet" href="<?= e(url('public/style.css') . '?v=' . filemtime(__DIR__ . '/../public/style.css')) ?>">
+    <script>document.documentElement.classList.add('js-enabled');</script>
 </head>
 <body class="<?= $is_admin ? 'admin-user-layout ' : '' ?><?= $is_admin_dashboard_page ? 'admin-dashboard-page admin-dashboard-home ' : '' ?><?= $is_admin_users_page ? 'admin-records-page admin-users-page ' : '' ?><?= $is_admin_audit_page ? 'admin-records-page admin-audit-page ' : '' ?><?= $is_kitchen_dashboard ? 'kitchen-staff-layout ' : '' ?><?= $is_kitchen_menu_dashboard ? 'kitchen-dashboard-page ' : '' ?><?= $is_kitchen_inventory_page ? 'kitchen-inventory-page ' : '' ?><?= $is_kitchen_queue_page ? 'kitchen-queue-page ' : '' ?><?= $is_profile_page ? 'profile-page ' : '' ?><?= $is_admin_profile_page ? 'admin-profile-page ' : '' ?><?= $is_category_management_page ? 'category-management-page ' : '' ?><?= $is_sales_report_page ? 'admin-sales-page ' : '' ?><?= $is_customer_user ? 'customer-user-layout ' : '' ?><?= $is_customer_dashboard_page ? 'customer-dashboard-page ' : '' ?><?= $is_customer_orders_page ? 'customer-orders-page ' : '' ?><?= $is_menu_page ? 'menu-page-layout ' : '' ?><?= $is_home_page ? 'home-page' : '' ?>">
     <header>
@@ -42,8 +43,8 @@ $is_kitchen_dashboard = ($user_role === 'Kitchen Staff')
             <a href="<?= url('index.php') ?>" class="brand">
                 <img class="brand-icon" src="<?= e(url('public/images/urbaneats-logo.png')) ?>" alt=""> Urban<span>Eats</span>
             </a>
-            
-            <div class="nav-links<?= $user_role === 'Kitchen Staff' ? ' kitchen-nav-links' : '' ?>">
+
+            <div id="primary-nav-links" class="nav-links<?= $user_role === 'Kitchen Staff' ? ' kitchen-nav-links' : '' ?>">
                 <?php if ($user_role !== 'Administrator'): ?>
                     <?php if (!$is_kitchen_dashboard && !$is_admin_profile_page): ?>
                         <a class="<?= $current_page === 'index.php' ? 'active' : '' ?>" href="<?= url('index.php') ?>">Home</a>
@@ -89,6 +90,10 @@ $is_kitchen_dashboard = ($user_role === 'Kitchen Staff')
                     <a href="<?= url('auth/logout.php') ?>" class="btn-logout">Logout</a>
                 </div>
             <?php endif; ?>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links" aria-label="Toggle navigation menu">
+                <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
         </nav>
     </header>
 

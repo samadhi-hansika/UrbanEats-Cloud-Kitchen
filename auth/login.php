@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UrbanEats - Login</title>
     <link rel="icon" type="image/png" href="../public/images/urbaneats-logo.png">
-    <link rel="stylesheet" href="../public/style.css">
+    <link rel="stylesheet" href="../public/style.css?v=<?= filemtime(__DIR__ . '/../public/style.css') ?>">
+    <script>document.documentElement.classList.add('js-enabled');</script>
 </head>
 <body class="login-page">
     <header class="login-header">
@@ -73,7 +74,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img class="login-brand-icon" src="../public/images/urbaneats-logo.png" alt="">
             <span>UrbanEats <small>GOOD FOOD · BETTER MOOD</small></span>
         </a>
-        <nav class="login-nav" aria-label="Main navigation">
+        <button type="button" class="nav-toggle login-nav-toggle" aria-expanded="false" aria-controls="login-nav-links" aria-label="Toggle navigation menu">
+            <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav id="login-nav-links" class="login-nav" aria-label="Main navigation">
             <a href="../index.php">Home</a>
             <a href="../menu.php">Menu</a>
             <a href="../index.php#about-urbaneats">About Us</a>
